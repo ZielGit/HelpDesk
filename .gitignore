@@ -1,0 +1,6 @@
+/public/document
+/public/document_detalle
+/vendor
+.env
+.env.backup
+.env.production
