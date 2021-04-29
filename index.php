@@ -13,12 +13,12 @@
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
 	<title>Help Desk - Acceso</title>
 
-	<link href="public/favicon.ico" rel="shortcut icon">
+	<link href="public/startui/img/favicon.ico" rel="shortcut icon">
 
-    <link rel="stylesheet" href="public/css/separate/pages/login.min.css">
-    <link rel="stylesheet" href="public/css/lib/font-awesome/font-awesome.min.css">
-    <link rel="stylesheet" href="public/css/lib/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="public/css/main.css">
+    <link rel="stylesheet" href="public/startui/css/separate/pages/login.min.css">
+    <link rel="stylesheet" href="public/startui/css/lib/font-awesome/font-awesome.min.css">
+    <link rel="stylesheet" href="public/startui/css/lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="public/startui/css/main.css">
 </head>
 <body>
     <div class="page-center">
@@ -104,11 +104,11 @@
         </div>
     </div>
 
-    <script src="public/js/lib/jquery/jquery.min.js"></script>
-    <script src="public/js/lib/tether/tether.min.js"></script>
-    <script src="public/js/lib/bootstrap/bootstrap.min.js"></script>
-    <script src="public/js/plugins.js"></script>
-    <script type="text/javascript" src="public/js/lib/match-height/jquery.matchHeight.min.js"></script>
+    <script src="public/startui/js/lib/jquery/jquery.min.js"></script>
+    <script src="public/startui/js/lib/tether/tether.min.js"></script>
+    <script src="public/startui/js/lib/bootstrap/bootstrap.min.js"></script>
+    <script src="public/startui/js/plugins.js"></script>
+    <script type="text/javascript" src="public/startui/js/lib/match-height/jquery.matchHeight.min.js"></script>
     <script>
         $(function() {
             $('.page-center').matchHeight({
@@ -125,7 +125,7 @@
             });
         });
     </script>
-    <script src="public/js/app.js"></script>
+    <script src="public/startui/js/app.js"></script>
     <script src="https://accounts.google.com/gsi/client" async></script>
     <script type="text/javascript" src="datos.js"></script>
 </body>

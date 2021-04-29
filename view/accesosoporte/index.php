@@ -14,14 +14,14 @@
 	<meta http-equiv="x-ua-compatible" content="ie=edge">
 	<title>Help Desk - Acceso</title>
 
-	<link href="../../public/favicon.ico" rel="shortcut icon">
+	<link href="../../public/startui/img/favicon.ico" rel="shortcut icon">
 
-    <link rel="stylesheet" href="../../public/css/lib/bootstrap-sweetalert/sweetalert.css">
-    <link rel="stylesheet" href="../../public/css/separate/vendor/sweet-alert-animations.min.css">
-    <link rel="stylesheet" href="../../public/css/separate/pages/login.min.css">
-    <link rel="stylesheet" href="../../public/css/lib/font-awesome/font-awesome.min.css">
-    <link rel="stylesheet" href="../../public/css/lib/bootstrap/bootstrap.min.css">
-    <link rel="stylesheet" href="../../public/css/main.css">
+    <link rel="stylesheet" href="../../public/startui/css/lib/bootstrap-sweetalert/sweetalert.css">
+    <link rel="stylesheet" href="../../public/startui/css/separate/vendor/sweet-alert-animations.min.css">
+    <link rel="stylesheet" href="../../public/startui/css/separate/pages/login.min.css">
+    <link rel="stylesheet" href="../../public/startui/css/lib/font-awesome/font-awesome.min.css">
+    <link rel="stylesheet" href="../../public/startui/css/lib/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../public/startui/css/main.css">
 </head>
 <body>
     <div class="page-center">
@@ -107,32 +107,31 @@
         </div>
     </div>
 
-<script src="../../public/js/lib/jquery/jquery.min.js"></script>
-<script src="../../public/js/lib/tether/tether.min.js"></script>
-<script src="../../public/js/lib/bootstrap/bootstrap.min.js"></script>
-<script src="../../public/js/plugins.js"></script>
-<!-- TODO: Liberia SweetAlert -->
-<script src="../../public/js/lib/bootstrap-sweetalert/sweetalert.min.js"></script>
-<script src="../../public/js/lib/match-height/jquery.matchHeight.min.js" type="text/javascript" ></script>
-<script>
-    $(function() {
-        $('.page-center').matchHeight({
-            target: $('html')
-        });
+    <script src="../../public/startui/js/lib/jquery/jquery.min.js"></script>
+    <script src="../../public/startui/js/lib/tether/tether.min.js"></script>
+    <script src="../../public/startui/js/lib/bootstrap/bootstrap.min.js"></script>
+    <script src="../../public/startui/js/plugins.js"></script>
+    <!-- TODO: Liberia SweetAlert -->
+    <script src="../../public/startui/js/lib/bootstrap-sweetalert/sweetalert.min.js"></script>
+    <script src="../../public/startui/js/lib/match-height/jquery.matchHeight.min.js" type="text/javascript" ></script>
+    <script>
+        $(function() {
+            $('.page-center').matchHeight({
+                target: $('html')
+            });
 
-        $(window).resize(function(){
-            setTimeout(function(){
-                $('.page-center').matchHeight({ remove: true });
-                $('.page-center').matchHeight({
-                    target: $('html')
-                });
-            },100);
+            $(window).resize(function(){
+                setTimeout(function(){
+                    $('.page-center').matchHeight({ remove: true });
+                    $('.page-center').matchHeight({
+                        target: $('html')
+                    });
+                },100);
+            });
         });
-    });
-</script>
-<script src="../../public/js/app.js"></script>
-<script src="https://accounts.google.com/gsi/client" async></script>
-<script type="text/javascript" src="accesosoporte.js"></script>
-
+    </script>
+    <script src="../../public/startui/js/app.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async></script>
+    <script type="text/javascript" src="accesosoporte.js"></script>
 </body>
 </html>

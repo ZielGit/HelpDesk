@@ -4,9 +4,9 @@
 	<title>Encuesta HelpDesk</title>
 	<link href="http://netdna.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.css" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.2/css/star-rating.min.css" />
-    <link href="../../public/favicon.ico" rel="shortcut icon">
-    <link rel="stylesheet" href="../../public/css/lib/bootstrap-sweetalert/sweetalert.css">
-    <link rel="stylesheet" href="../../public/css/separate/vendor/sweet-alert-animations.min.css">
+    <link href="../../public/startui/img/favicon.ico" rel="shortcut icon">
+    <link rel="stylesheet" href="../../public/startui/css/lib/bootstrap-sweetalert/sweetalert.css">
+    <link rel="stylesheet" href="../../public/startui/css/separate/vendor/sweet-alert-animations.min.css">
 </head>
 <body>
     <div class="container">
@@ -120,14 +120,14 @@
         </div>
     </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.2/js/star-rating.min.js"></script>
-<script src="../../public/js/lib/bootstrap-sweetalert/sweetalert.min.js"></script>
-<script type="text/javascript" src="encuesta.js"></script>
-<script>
-    $('#tick_estre').rating({ 
-        showCaption: false
-    });
-</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-star-rating/4.0.2/js/star-rating.min.js"></script>
+    <script src="../../public/startui/js/lib/bootstrap-sweetalert/sweetalert.min.js"></script>
+    <script type="text/javascript" src="encuesta.js"></script>
+    <script>
+        $('#tick_estre').rating({ 
+            showCaption: false
+        });
+    </script>
 </body>
 </html>
