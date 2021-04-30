@@ -1,0 +1,3 @@
+# Mark third-party theme assets as vendored so GitHub's Linguist
+# excludes them from the repo's language statistics.
+public/startui/** linguist-vendored
