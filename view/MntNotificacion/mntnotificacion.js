@@ -60,5 +60,5 @@ $(document).ready(function () {
 /* TODO: Link para poder ver el detalle de ticket en otra ventana */
 $(document).on("click", ".btn-inline", function () {
     const ciphertext = $(this).data("ciphertext");
-    window.open('http://helpdesk.test/view/DetalleTicket/?ID=' + ciphertext + '');
+    window.open('../DetalleTicket/?ID=' + ciphertext);
 });

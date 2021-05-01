@@ -57,7 +57,7 @@
                           <p><b>Categoria : </b><?= htmlspecialchars($categoria) ?></p>
                           <p>Cualquier duda o consulta por favor escribirnos a <b>soporte</b></p>
 
-                          <a href="http://helpdesk.test/view/encuesta/?ID=xnroticket">Encuesta de satisfacción</a>
+                          <a href="<?= htmlspecialchars(Conectar::ruta() . '/view/Encuesta/?ID=' . urlencode($id)) ?>">Encuesta de satisfacción</a>
                           <p>Gracias,</p>
                           <p>Atentamente,</p>
                     </table>
