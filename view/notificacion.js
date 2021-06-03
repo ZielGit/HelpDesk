@@ -20,7 +20,7 @@ function mostrar_notificacion() {
                 $.notify({
                     icon: 'glyphicon glyphicon-star',
                     message: data.not_mensaje,
-                    url: "../DetalleTicket/?ID=" + data.tick_id
+                    url: "../DetalleTicket/?ID=" + encodeURIComponent(data.tick_id_cifrado)
                 });
 
                 $.post("../../controller/notificacion.php?op=actualizar", { not_id: data.not_id }, function (data) {

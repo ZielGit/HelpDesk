@@ -19,6 +19,8 @@ switch ($_GET["op"]) {
                 $output["usu_id"] = $row["usu_id"];
                 $output["not_mensaje"] = $row["not_mensaje"] . ' ' . $row["tick_id"];
                 $output["tick_id"] = $row["tick_id"];
+                $cifrado = openssl_encrypt($row["tick_id"], $cipher, $key, OPENSSL_RAW_DATA, $iv);
+                $output["tick_id_cifrado"] = base64_encode($iv . $cifrado);
             }
             echo json_encode($output);
         }
