@@ -222,22 +222,6 @@ class Usuario extends Conectar
         return $resultado = $sql->fetchAll();
     }
 
-    public function get_cambiar_contra_recuperar($usu_correo)
-    {
-        $conectar = parent::conexion();
-        parent::set_names();
-        $sql = "UPDATE
-                tm_usuario
-                    SET
-                usu_pass=CONCAT(SUBSTRING(MD5(RAND()),1,3),LPAD(FLOOR(RAND()*1000),3,'0'))
-                    WHERE
-                usu_correo=?";
-        $sql = $conectar->prepare($sql);
-        $sql->bindValue(1, $usu_correo);
-        $sql->execute();
-        return $resultado = $sql->fetchAll();
-    }
-
     public function encriptar_nueva_contra($usu_id, $usu_pass)
     {
         $key = "mi_key_secret";

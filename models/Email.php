@@ -177,16 +177,17 @@ class Email
     {
         $usuario = new Usuario();
 
-        $usuario->get_cambiar_contra_recuperar($usu_correo);
-
         $datos = $usuario->get_usuario_x_correo($usu_correo);
-        foreach ($datos as $row) {
-            $usu_id = $row["usu_id"];
-            $usu_ape = $row["usu_ape"];
-            $usu_nom = $row["usu_nom"];
-            $correo = $row["usu_correo"];
-            $usu_pass = $row["usu_pass"];
+        if (count($datos) == 0) {
+            return false;
         }
+
+        $usu_id = $datos[0]["usu_id"];
+        $usu_ape = $datos[0]["usu_ape"];
+        $usu_nom = $datos[0]["usu_nom"];
+        $correo = $datos[0]["usu_correo"];
+
+        $usu_pass = bin2hex(random_bytes(4));
 
         $data = [
             'usu_ape' => $usu_ape,
@@ -197,17 +198,18 @@ class Email
 
         $mailer = new Mailer();
 
-        try {
-            $mailer->sendWithTemplate(
-                $correo,
-                'Recuperar Contraseña',
-                'RecuperarContra',
-                $data
-            );
-            $usuario->encriptar_nueva_contra($usu_id, $usu_pass);
-            return true;
-        } catch (Exception $e) {
+        $enviado = $mailer->sendWithTemplate(
+            $correo,
+            'Recuperar Contraseña',
+            'RecuperarContra',
+            $data
+        );
+
+        if ($enviado !== true) {
             return false;
         }
+
+        $usuario->encriptar_nueva_contra($usu_id, $usu_pass);
+        return true;
     }
 }
