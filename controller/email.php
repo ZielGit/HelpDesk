@@ -28,7 +28,13 @@ switch ($_GET["op"]) {
         $email->ticket_asignado($_POST["tick_id"]);
         break;
 
+    /*TODO: Devuelve "1" si se envió el correo y se cambió la contraseña, "0" si falló */
     case "recuperar_contra":
-        $email->recuperar_contrasena($_POST["usu_correo"]);
+        try {
+            $resultado = $email->recuperar_contrasena($_POST["usu_correo"]);
+        } catch (Throwable $e) {
+            $resultado = false;
+        }
+        echo $resultado === true ? "1" : "0";
         break;
 }
