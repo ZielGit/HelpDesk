@@ -5,7 +5,6 @@ class Subcategoria extends Conectar
     public function get_subcategoria($cat_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT * FROM tm_subcategoria WHERE cat_id=? AND est=1;";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $cat_id);
@@ -16,7 +15,6 @@ class Subcategoria extends Conectar
     public function get_subcategoria_all()
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT 
             tm_subcategoria.cats_id,
             tm_subcategoria.cat_id,
@@ -33,7 +31,6 @@ class Subcategoria extends Conectar
     public function insert_subcategoria($cat_id, $cats_nom)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "INSERT INTO tm_subcategoria (cats_id,cat_id,cats_nom,est) VALUES (NULL,?,?,'1');";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $cat_id);
@@ -45,7 +42,6 @@ class Subcategoria extends Conectar
     public function update_subcategoria($cats_id, $cat_id, $cats_nom)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "UPDATE tm_subcategoria set
                 cat_id = ?,
                 cats_nom = ?
@@ -62,7 +58,6 @@ class Subcategoria extends Conectar
     public function delete_subcategoria($cats_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "UPDATE tm_subcategoria SET
                 est = 0
                 WHERE 
@@ -76,7 +71,6 @@ class Subcategoria extends Conectar
     public function get_subcategoria_x_id($cats_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT * FROM tm_subcategoria WHERE cats_id = ?";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $cats_id);
@@ -87,7 +81,6 @@ class Subcategoria extends Conectar
     public function get_subcategoria_x_nom($cats_nom, $cat_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT * FROM tm_subcategoria WHERE cats_nom = ? AND cat_id = ? AND est = 1";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $cats_nom);

@@ -16,17 +16,12 @@ class Conectar
     protected function Conexion()
     {
         try {
-            $conectar = $this->dbh = new PDO("mysql:local=". $_ENV['DB_HOST'] . ";dbname=" . $_ENV['DB_DATABASE'], $_ENV['DB_USERNAME'], $_ENV['DB_PASSWORD']);
+            $conectar = $this->dbh = new PDO("mysql:host=". $_ENV['DB_HOST'] . ";dbname=" . $_ENV['DB_DATABASE'] . ";charset=utf8mb3", $_ENV['DB_USERNAME'], $_ENV['DB_PASSWORD']);
             return $conectar;
         } catch (Exception $e) {
             print "¡Error BD!: " . $e->getMessage() . "<br/>";
             die();
         }
-    }
-
-    public function set_names()
-    {
-        return $this->dbh->query("SET NAMES 'utf8'");
     }
 
     public static function ruta()

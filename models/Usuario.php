@@ -5,7 +5,6 @@ class Usuario extends Conectar
     public function login()
     {
         $conectar = parent::conexion();
-        parent::set_names();
         if (isset($_POST["enviar"])) {
             $correo = $_POST["usu_correo"];
             $pass = $_POST["usu_pass"];
@@ -56,7 +55,6 @@ class Usuario extends Conectar
         $textoCifrado = base64_encode($iv . $cifrado);
 
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "INSERT INTO tm_usuario (usu_id, usu_nom, usu_ape, usu_correo, usu_pass, rol_id, usu_telf, fech_crea, fech_modi, fech_elim, est) 
                     VALUES (NULL,?,?,?,?,?,?,now(), NULL, NULL, '1');";
         $sql = $conectar->prepare($sql);
@@ -79,7 +77,6 @@ class Usuario extends Conectar
         $textoCifrado = base64_encode($iv . $cifrado);
 
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "UPDATE tm_usuario set
                 usu_nom = ?,
                 usu_ape = ?,
@@ -104,7 +101,6 @@ class Usuario extends Conectar
     public function delete_usuario($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "call sp_d_usuario_01(?)";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_id);
@@ -115,7 +111,6 @@ class Usuario extends Conectar
     public function get_usuario()
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "call sp_l_usuario_01()";
         $sql = $conectar->prepare($sql);
         $sql->execute();
@@ -125,7 +120,6 @@ class Usuario extends Conectar
     public function get_usuario_x_rol()
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT * FROM tm_usuario where est=1 and rol_id=2";
         $sql = $conectar->prepare($sql);
         $sql->execute();
@@ -135,7 +129,6 @@ class Usuario extends Conectar
     public function get_usuario_x_id($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "call sp_l_usuario_02(?)";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_id);
@@ -146,7 +139,6 @@ class Usuario extends Conectar
     public function get_usuario_total_x_id($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT COUNT(*) as TOTAL FROM tm_ticket where usu_id = ?";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_id);
@@ -157,7 +149,6 @@ class Usuario extends Conectar
     public function get_usuario_totalabierto_x_id($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT COUNT(*) as TOTAL FROM tm_ticket where usu_id = ? and tick_estado='Abierto'";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_id);
@@ -168,7 +159,6 @@ class Usuario extends Conectar
     public function get_usuario_totalcerrado_x_id($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT COUNT(*) as TOTAL FROM tm_ticket where usu_id = ? and tick_estado='Cerrado'";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_id);
@@ -179,7 +169,6 @@ class Usuario extends Conectar
     public function get_usuario_grafico($usu_id)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT tm_categoria.cat_nom as nom,COUNT(*) AS total
                 FROM   tm_ticket  JOIN  
                     tm_categoria ON tm_ticket.cat_id = tm_categoria.cat_id  
@@ -198,7 +187,6 @@ class Usuario extends Conectar
     public function update_usuario_pass($usu_id, $usu_pass)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "UPDATE tm_usuario
                 SET
                     usu_pass = ?
@@ -214,7 +202,6 @@ class Usuario extends Conectar
     public function get_usuario_x_correo($usu_correo)
     {
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "SELECT * FROM tm_usuario WHERE usu_correo=?";
         $sql = $conectar->prepare($sql);
         $sql->bindValue(1, $usu_correo);
@@ -231,7 +218,6 @@ class Usuario extends Conectar
         $textoCifrado = base64_encode($iv . $cifrado);
 
         $conectar = parent::conexion();
-        parent::set_names();
         $sql = "UPDATE tm_usuario set
                 usu_pass = ?
                 WHERE
